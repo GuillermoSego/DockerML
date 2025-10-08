@@ -1,9 +1,12 @@
+from typing import cast
 import numpy as np
+from sklearn.linear_model import LogisticRegression
 
 from model_definition.logistic_regression import train_sigModel, infer_sigModel
+from app.utilits import load_model
 
 
-def main():
+def train_test_main():
     # Entrenamiento del modelo
     # Generación de un dataset sintético
     rng = np.random.default_rng(42)
@@ -21,12 +24,17 @@ def main():
     info = train_sigModel(x=x_train, y=y_train, MODEL_PATH=MODEL_PATH)
     print(info)
 
+    # Carga modelo
+    model = load_model(MODEL_PATH=MODEL_PATH)
+    model = cast(LogisticRegression, model)
+
     # Inferencia con un vector
     x1 = rng.normal(size=n_features)
-    print(f"Vector: {x1}")
-    print("Inferencia (vector):", infer_sigModel(x1, MODEL_PATH=MODEL_PATH))
+    x2 = [0.1, 0.1, 0.2, 0.2, 0.2]
+    print(f"Vector: {x2}. Tipo: {type(x2)}")
+    print("Inferencia (vector):", infer_sigModel(x1, clf=model))
 
 
 if __name__ == "__main__":
 
-    main()
+    train_test_main()

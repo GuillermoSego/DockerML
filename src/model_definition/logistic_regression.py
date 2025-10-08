@@ -1,4 +1,3 @@
-import os
 from typing import Any, Dict, List, Union
 
 import joblib
@@ -41,7 +40,7 @@ def train_sigModel(
 
 def infer_sigModel(
     x: Union[List[float], List[List[float]], np.ndarray],
-    MODEL_PATH: str,
+    clf: LogisticRegression,
 ) -> Dict[str, Any]:
     """
     Carga el modelo guardado y devuelve probas/preds.
@@ -49,13 +48,6 @@ def infer_sigModel(
       - Un solo vector: [f1, f2, ...]
       - Un batch: [[f1, f2, ...], [...], ...]
     """
-    if not os.path.exists(MODEL_PATH):
-        return {
-            "ok": False,
-            "msg": f"No se encontró el modelo en {MODEL_PATH}. Entrena primero.",
-        }
-
-    clf: LogisticRegression = joblib.load(MODEL_PATH)
 
     x = np.asarray(x, dtype=float)
     if x.ndim == 1:
